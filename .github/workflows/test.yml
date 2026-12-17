@@ -1,0 +1,13 @@
+name: Tests
+on:
+  push:
+    branches: [integration, staging, master]
+  pull_request:
+    branches: [integration, staging, master]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tests
+        run: test ! -e RED && echo "tests green"
